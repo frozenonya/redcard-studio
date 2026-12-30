@@ -3,6 +3,9 @@
 > 把一篇纯文本或 Markdown 长文，**10 秒自动拆分为一套高审美 1080P 图文卡片**。  
 > Turn any article or Markdown note into a clean, publication-grade social carousel deck in seconds — **100% client-side, zero cloud uploads, zero build step.**
 
+- **在线体验 / Live Demo**：https://frozenonya.github.io/redcard-studio/
+- **开源仓库 / GitHub**：https://github.com/frozenonya/redcard-studio
+
 ---
 
 ## 核心亮点 / Features

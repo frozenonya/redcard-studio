@@ -1,0 +1,14 @@
+{
+  "name": "redcard-webhook-notifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-cost Cloudflare Worker webhook notifier for RedCard Studio (Mianbaoduo, Gumroad Ping, traffic milestones)",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "start": "node server.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

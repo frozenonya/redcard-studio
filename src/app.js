@@ -106,11 +106,31 @@ function sendBeaconEvent(eventName, detail = {}) {
   }
 }
 
+function isPlaceholderUrl(url) {
+  return !url || url.includes('YOUR_');
+}
+
+function bindPaymentLink(anchor, url) {
+  anchor.href = url;
+  anchor.addEventListener('click', (e) => {
+    if (!isPlaceholderUrl(url)) return;
+    e.preventDefault();
+    const msg = '收款商品页正在上架配置中；如已获取体验激活码，可直接在下方输入框粘贴解锁！';
+    if (el.proModal.hidden) {
+      openProModal(msg);
+    } else {
+      el.licenseFeedback.textContent = msg;
+      el.licenseFeedback.className = 'license-feedback';
+      el.licenseKeyInput.focus();
+    }
+  });
+}
+
 function applyConfigLinks() {
-  el.btnBuyMianbaoduo.href = CONFIG.paymentUrls.mianbaoduo;
-  el.btnBuyGumroad.href = CONFIG.paymentUrls.gumroad;
-  el.btnSponsorAfdian.href = CONFIG.paymentUrls.afdian;
-  el.footerAfdianLink.href = CONFIG.paymentUrls.afdian;
+  bindPaymentLink(el.btnBuyMianbaoduo, CONFIG.paymentUrls.mianbaoduo);
+  bindPaymentLink(el.btnBuyGumroad, CONFIG.paymentUrls.gumroad);
+  bindPaymentLink(el.btnSponsorAfdian, CONFIG.paymentUrls.afdian);
+  bindPaymentLink(el.footerAfdianLink, CONFIG.paymentUrls.afdian);
   el.btnBuyMianbaoduo.textContent = `面包多购买 ${CONFIG.priceCny}`;
   el.btnBuyGumroad.textContent = `Gumroad 购买 ${CONFIG.priceUsd}`;
   el.btnBannerUnlock.textContent = `立即解锁 ${CONFIG.priceCny}`;

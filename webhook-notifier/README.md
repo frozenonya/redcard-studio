@@ -18,6 +18,11 @@
 
 ## 3 分钟免费部署（Cloudflare Workers）
 
+**方式 A（免命令行，浏览器一键部署）**：  
+打开 [一键部署到 Cloudflare Workers](https://deploy.workers.cloudflare.com/?url=https://github.com/frozenonya/redcard-studio/tree/main/webhook-notifier)，登录免费账号即可完成创建，随后在 Worker **Settings → Variables and Secrets** 添加下方密钥。
+
+**方式 B（CLI 部署）**：
+
 ```bash
 cd webhook-notifier
 npx wrangler login
