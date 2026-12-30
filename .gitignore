@@ -1,0 +1,9 @@
+# Private license batches and secrets — NEVER commit to public repo
+private/
+.env
+.env.*
+!.env.example
+.wrangler/
+node_modules/
+.DS_Store
+*.log

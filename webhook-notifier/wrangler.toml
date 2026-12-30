@@ -1,0 +1,22 @@
+name = "redcard-webhook-notifier"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Trigger a milestone notification every 100 visits/exports
+TRAFFIC_THRESHOLD = "100"
+# Optional: custom Resend sender domain
+# RESEND_FROM_EMAIL = "RedCard <notify@yourdomain.com>"
+
+# Optional KV namespace for persistent traffic counters (free tier)
+# [[kv_namespaces]]
+# binding = "TRAFFIC_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
+
+# Configure secrets via CLI (NEVER commit real secrets here!):
+#   wrangler secret put WEBHOOK_SECRET
+#   wrangler secret put WECOM_WEBHOOK_URL
+#   wrangler secret put FEISHU_WEBHOOK_URL
+#   wrangler secret put SERVERCHAN_SENDKEY
+#   wrangler secret put RESEND_API_KEY
+#   wrangler secret put NOTIFY_TO_EMAIL
