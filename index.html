@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RedCard Studio 红卡工坊 — 自媒体爆款图文卡片自动分页工作台</title>
+  <meta name="description" content="粘贴纯文本或 Markdown，10 秒自动拆分为小红书 3:4、朋友圈 1:1、抖音 9:16 高审美多图卡片，纯浏览器本地渲染不上传隐私，支持一键打包 ZIP 高清导出。" />
+  <meta property="og:title" content="RedCard Studio 红卡工坊 — 长文秒变爆款图文卡片" />
+  <meta property="og:description" content="告别反复复制粘贴排版！8 套编辑部级皮肤、智能自动分页、荧光金句高亮、代码块美化与一键 ZIP 批量出图。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C93524'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-weight='900' font-size='34' fill='%23FFFFFF'%3E%E7%BA%A2%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="RedCard Studio 首页">
+        <span class="brand-mark" aria-hidden="true">红</span>
+        <span>RedCard Studio</span>
+        <span class="brand-sub">· 红卡工坊</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#studio">在线工作台</a>
+        <a href="#features">核心特性</a>
+        <a href="#pricing">价格方案</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="btn-open-pro-modal" type="button" class="btn btn-dark btn-sm">解锁 Pro 买断版</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="产品介绍">
+      <div class="hero-copy">
+        <h1>把一篇长文，10 秒拆成一套爆款图文卡片</h1>
+        <p class="hero-lead">
+          专为小红书、即刻、公众号与知乎创作者打造的极简排版工作台。粘贴纯文本或 Markdown，自动按黄金留白分页，纯浏览器本地高清渲染，无需注册、零数据上传。
+        </p>
+      </div>
+      <div class="hero-meta" aria-label="关键规格">
+        <span><strong>8 套</strong> 编辑部皮肤</span>
+        <span><strong>1080P</strong> 高清直出</span>
+        <span><strong>100%</strong> 本地计算</span>
+      </div>
+    </section>
+
+    <section id="studio" class="studio-section" aria-label="图文卡片工作台">
+      <div class="studio-shell">
+        <!-- Left Editor & Control Panel -->
+        <aside class="panel editor-panel" aria-label="编辑与样式控制">
+          <div class="panel-header">
+            <h2 class="panel-title">内容与样式设置</h2>
+            <label for="preset-select" class="sr-only">选择示例模板</label>
+            <select id="preset-select" class="preset-select" aria-label="选择示例模板"></select>
+          </div>
+
+          <div class="format-toolbar" role="toolbar" aria-label="Markdown 快捷插入工具栏">
+            <button id="tool-h1" type="button" class="tool-chip" title="插入封面大标题"># 标题</button>
+            <button id="tool-h2" type="button" class="tool-chip" title="插入小节标题">## 小节</button>
+            <button id="tool-highlight" type="button" class="tool-chip" title="荧光笔高亮选中文字">==荧光高亮==</button>
+            <button id="tool-bold" type="button" class="tool-chip" title="加粗选中文字">**加粗**</button>
+            <button id="tool-quote" type="button" class="tool-chip" title="插入引用块">&gt; 引用</button>
+            <button id="tool-code" type="button" class="tool-chip" title="插入代码块">``` 代码</button>
+            <button id="tool-break" type="button" class="tool-chip" title="强制换到下一张卡片">--- 分页</button>
+          </div>
+
+          <label for="markdown-input" class="sr-only">正文 Markdown 输入框</label>
+          <textarea
+            id="markdown-input"
+            class="markdown-editor"
+            spellcheck="false"
+            placeholder="在这里粘贴你的笔记内容，支持 # 标题、## 小节、==荧光高亮==、> 引用、代码块与 --- 手动分页..."
+          ></textarea>
+
+          <div class="editor-controls">
+            <div class="control-group">
+              <div class="control-label-row">
+                <span>画幅比例</span>
+                <span id="ratio-desc" class="control-hint">1080×1440 黄金图文比例</span>
+              </div>
+              <div class="segmented" role="radiogroup" aria-label="画幅比例">
+                <button id="ratio-3-4" type="button" class="seg-btn active" data-ratio="3:4" role="radio" aria-checked="true">3:4 小红书</button>
+                <button id="ratio-1-1" type="button" class="seg-btn" data-ratio="1:1" role="radio" aria-checked="false">1:1 朋友圈</button>
+                <button id="ratio-9-16" type="button" class="seg-btn" data-ratio="9:16" role="radio" aria-checked="false">9:16 竖版</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <span>卡片视觉皮肤</span>
+                <span class="control-hint">全部可免费实时预览</span>
+              </div>
+              <div id="theme-grid" class="theme-grid" role="group" aria-label="选择卡片主题"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <span>角标与个人 IP 页脚</span>
+                <span id="branding-status-hint" class="control-hint">Pro 解锁专属页脚去水印</span>
+              </div>
+              <div class="meta-row">
+                <input id="card-tag-input" type="text" class="text-input" placeholder="顶部栏目名，如：效率工具" maxlength="24" aria-label="顶部栏目名" />
+                <input id="custom-author-input" type="text" class="text-input" placeholder="作者昵称，如：@你的IP" maxlength="24" aria-label="作者昵称" />
+              </div>
+              <input id="custom-slogan-input" type="text" class="text-input" placeholder="Pro 专属右下角标语，如：关注获取更多干货模板" maxlength="32" aria-label="Pro 专属页脚标语" />
+            </div>
+
+            <div class="control-group">
+              <div class="toggle-row">
+                <label class="check-label">
+                  <input id="toggle-auto-paginate" type="checkbox" checked />
+                  智能自动分页
+                </label>
+                <label class="check-label">
+                  <input id="toggle-cover-mode" type="checkbox" checked />
+                  首张放大封面标题
+                </label>
+              </div>
+              <div class="scale-row">
+                <label for="font-scale-range" class="control-hint">字号缩放</label>
+                <input id="font-scale-range" type="range" min="0.85" max="1.20" step="0.05" value="1" />
+                <span id="font-scale-value" class="scale-value">100%</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Live Card Preview Gallery -->
+        <div class="panel preview-panel" aria-label="实时卡片预览">
+          <div class="panel-header">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h2 class="panel-title">实时套图预览</h2>
+              <span id="card-count-badge" class="card-count-badge">共 1 张卡片</span>
+            </div>
+            <div class="preview-actions">
+              <button id="btn-export-first" type="button" class="btn btn-secondary btn-sm">下载首张 PNG</button>
+              <button id="btn-export-zip" type="button" class="btn btn-primary btn-sm">一键打包全部 (.ZIP)</button>
+            </div>
+          </div>
+
+          <div id="pro-preview-banner" class="pro-preview-banner" hidden>
+            <span id="pro-preview-banner-text">当前正在预览 Pro 专属主题 — 解锁终身买断版即可无水印高清导出</span>
+            <button id="btn-banner-unlock" type="button" class="btn btn-dark btn-sm">立即解锁 ¥19.9</button>
+          </div>
+
+          <div class="gallery-scroll">
+            <div id="gallery-grid" class="gallery-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="content-section" aria-label="核心特性">
+      <div class="section-heading">
+        <p class="section-eyebrow">Workflow</p>
+        <h2>为什么日更创作者都在换掉传统做图软件？</h2>
+        <p>不用在画板里反复拖拽对齐文本框，也不用担心付费 SaaS 订阅过期或草稿隐私泄露。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-num">01 / AUTO PAGINATION</div>
+          <h3>真实像素测算，智能自动分页</h3>
+          <p>内置中文标点避头尾排版算法，根据所选画幅与字号精确计算高度，长文自动拆分为呼吸感恰当的多张卡片，也支持插入 <code>---</code> 随时强制换页。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-num">02 / EDITORIAL SKINS</div>
+          <h3>8 套高频爆款皮肤，零丑图</h3>
+          <p>涵盖苹果备忘录手记、极简杂志白、奶油荧光卡、暗黑极客代码风、爆款大字报、松烟墨绿志、莫兰迪青灰与复古报刊亭，开箱即用。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-num">03 / LOCAL &amp; PRIVATE</div>
+          <h3>纯浏览器本地渲染与打包</h3>
+          <p>所有文字排版、1080P PNG 渲染及 ZIP 归档均在你的电脑/手机本地浏览器完成，零服务器上传，断网打开页面也能正常出图。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" class="content-section" aria-label="价格方案">
+      <div class="section-heading">
+        <p class="section-eyebrow">Pricing</p>
+        <h2>一次买断终身使用，拒绝按月订阅刺客</h2>
+        <p>免费版足够日常发帖体验；如果你需要打造个人 IP、去除水印并高效批量导出套图，推荐早鸟终身买断版。</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="pricing-card">
+          <div class="pricing-top">
+            <h3 class="pricing-tier">免费体验版</h3>
+            <span class="control-hint">永久免费</span>
+          </div>
+          <div class="price-figure">
+            <span class="price-main">¥0</span>
+            <span class="price-note">免登录直接使用</span>
+          </div>
+          <ul class="pricing-list">
+            <li>智能自动分页与 <code>---</code> 手动分页</li>
+            <li>开放 3 套高频免费皮肤（备忘录 / 杂志白 / 奶油卡）</li>
+            <li>支持单张 1080P 高清 PNG 下载</li>
+            <li>支持实时预览全部 8 套皮肤效果</li>
+            <li>导出卡片右下角含极简角标</li>
+          </ul>
+          <a href="#studio" class="btn btn-secondary btn-lg">回到工作台免费使用</a>
+        </article>
+
+        <article class="pricing-card featured">
+          <div class="pricing-top">
+            <h3 class="pricing-tier">Pro 终身买断版</h3>
+            <span class="pricing-badge">首发早鸟限时 5 折</span>
+          </div>
+          <div class="price-figure">
+            <span class="price-main">¥19.9</span>
+            <span class="price-strike">¥39.9</span>
+            <span class="price-note">海外版 $9 一次性付清</span>
+          </div>
+          <ul class="pricing-list">
+            <li>完全去除右下角 <code>Made with RedCard Studio</code> 角标</li>
+            <li>解锁全部 8 套高阶皮肤（含暗黑极客风、爆款大字报等）</li>
+            <li>一键打包下载整套多图 ZIP 压缩包</li>
+            <li>解锁自定义个人 IP 头像首字母 + 右下角专属标语</li>
+            <li>面包多自动秒发激活码，后续新增皮肤永久免费更新</li>
+          </ul>
+          <button id="btn-pricing-unlock" type="button" class="btn btn-primary btn-lg">获取 / 激活 Pro 终身版</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="content-section" aria-label="常见问题">
+      <div class="section-heading">
+        <p class="section-eyebrow">FAQ</p>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>购买激活码后怎么解锁 Pro 功能？</summary>
+          <p>点击「去面包多购买」付款后，系统会通过自动发卡秒发一枚格式为 <code>RC-PRO-XXXX-XXXX-XXXX</code> 的激活码。回到本页面点击右上角「解锁 Pro 买断版」，粘贴激活码并点击立即激活，即刻解锁全部权益。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我的文案会上传到服务器吗？</summary>
+          <p>绝对不会。RedCard Studio 采用纯前端 HTML5 Canvas 与纯 JS ZIP 打包引擎，从排版到导出全程在你的本地设备内存中完成，适合处理未公开的商业文案与内部笔记。</p>
+        </details>
+        <details class="faq-item">
+          <summary>换了电脑或清理浏览器缓存后怎么办？</summary>
+          <p>激活码支持离线校验且不会过期，请妥善保存面包多订单里的激活码，在任意新设备或浏览器中重新粘贴即可恢复 Pro 状态。</p>
+        </details>
+        <details class="faq-item">
+          <summary>怎么做出荧光笔划线和代码卡片效果？</summary>
+          <p>选中文字后点击编辑器上方的「<code>==荧光高亮==</code>」按钮即可添加荧光笔底纹；使用三个反引号 <code>```</code> 包裹文本即可生成带 macOS 窗口圆点的代码块卡片。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 RedCard Studio 红卡工坊 · 纯本地渲染 · 零数据上传</span>
+      <div class="footer-links">
+        <a id="footer-afdian-link" href="https://afdian.com/a/YOUR_AFDIAN_HANDLE" target="_blank" rel="noopener noreferrer">爱发电赞赏支持</a>
+        <a href="#studio">返回顶部工作台</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pro Unlock & License Activation Modal -->
+  <div id="pro-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="pro-modal-title">解锁 RedCard Studio Pro 终身版</h2>
+          <p class="modal-subtitle">一次买断 · 自动秒发激活码 · 永久去水印与批量出图</p>
+        </div>
+        <button id="btn-close-modal" type="button" class="modal-close" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="pro-status-box" class="pro-status-box" hidden>
+          <div><strong>Pro 终身版已激活</strong> — 全部 8 套皮肤、无水印导出与一键 ZIP 打包已解锁。</div>
+          <div>当前授权码：<span id="active-license-display" class="pro-status-key"></span></div>
+          <div>
+            <button id="btn-deactivate-license" type="button" class="btn btn-secondary btn-sm">在此设备解除绑定</button>
+          </div>
+        </div>
+
+        <ul class="modal-perks">
+          <li>去除全部导出图片右下角的水印角标</li>
+          <li>解锁暗黑极客风、爆款大字报、松烟墨绿志等 5 套 Pro 皮肤</li>
+          <li>开启一键批量打包下载全部卡片（.ZIP 高清套图）</li>
+          <li>自定义个人 IP 昵称头像圆标与右下角引流标语</li>
+        </ul>
+
+        <div class="buy-buttons">
+          <a id="btn-buy-mianbaoduo" href="https://mbd.pub/o/bread/YOUR_PRODUCT_ID" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            面包多购买 ¥19.9
+          </a>
+          <a id="btn-buy-gumroad" href="https://yourname.gumroad.com/l/redcard-studio-pro" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+            Gumroad 购买 $9
+          </a>
+        </div>
+
+        <div class="buy-secondary-row">
+          <span id="support-copy">购买后面包多自动秒发激活码</span>
+          <a id="btn-sponsor-afdian" href="https://afdian.com/a/YOUR_AFDIAN_HANDLE" target="_blank" rel="noopener noreferrer">爱发电请喝咖啡 →</a>
+        </div>
+
+        <div class="license-divider">已购激活码？立即输入解锁</div>
+
+        <form id="license-form" class="license-form" novalidate>
+          <label for="license-key-input" class="sr-only">输入 Pro 激活码</label>
+          <input
+            id="license-key-input"
+            type="text"
+            class="text-input"
+            placeholder="RC-PRO-XXXX-XXXX-XXXX"
+            autocomplete="off"
+          />
+          <button id="btn-activate-license" type="submit" class="btn btn-dark">立即激活</button>
+        </form>
+        <p id="license-feedback" class="license-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
